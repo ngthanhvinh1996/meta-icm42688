@@ -1,0 +1,26 @@
+/dts-v1/;
+/plugin/;
+
+/* 
+ * ICM-42688 Device Tree Overlay Template
+ * IMPORTANT: Change the target I2C bus below (&i2c1) and the I2C 
+ * address (0x68 or 0x69) to match your hardware wiring.
+ */
+
+&i2c1 {
+	status = "okay";
+
+	icm42688: imu@68 {
+		compatible = "invensense,icm42688";
+		reg = <0x68>; /* Change to 0x69 if AD0 is connected to HIGH */
+		status = "okay";
+		
+		/* 
+		 * Optional: Interrupt Configuration
+		 * Uncomment and adjust these lines if the INT pin is connected.
+		 * 
+		 * interrupt-parent = <&tlmm>;
+		 * interrupts = <PIN_NUMBER IRQ_TYPE_EDGE_RISING>;
+		 */
+	};
+};
